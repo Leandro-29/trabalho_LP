@@ -201,6 +201,20 @@ typedef struct {
     int feedbackCount;                 /**< Numero de itens com feedback */
 } PlanAssignment;
 
+/**
+ * @brief Dados de uma Mensalidade / Pagamento.
+ */
+typedef struct {
+    int id;              /**< Identificador unico sequencial */
+    int clientId;        /**< ID do cliente */
+    int refMonth;        /**< Mes de referencia */
+    int refYear;         /**< Ano de referencia */
+    double amount;       /**< Valor em EUR */
+    Date paymentDate;    /**< Data de pagamento */
+    int hasPaymentDate;  /**< Flag de data de pagamento existente */
+    PaymentStatus status; /**< Estado do pagamento */
+} Payment;
+
 
 
 
