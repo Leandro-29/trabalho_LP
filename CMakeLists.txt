@@ -8,4 +8,9 @@ add_executable(trabalho_grupo main.c
         types.h
         utils.c
         utils.h
+        ges_gym.c
+        ges_gym.h
+        files.c
+        files.h
+
 )

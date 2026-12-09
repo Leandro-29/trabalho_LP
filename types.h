@@ -12,6 +12,7 @@
  */
 
 #define MAX_PT_NAME 50
+#define MAX_NAME 50
 #define MAX_SPECIALTIES_LEN 100
 #define MAX_CLIENT_NAME 50
 #define MAX_EMAIL_LEN 80
@@ -22,6 +23,7 @@
 #define MAX_PLAN_NAME 60
 #define MAX_COMMENT_LEN 150
 #define MAX_LOG_MSG_LEN 256
+#define MAX_TEXT 120
 
 /**
  * @brief Representa uma data de calendario
@@ -33,12 +35,12 @@ typedef struct {
 } Date;
 
 /**
- * @brief Estado ativo ou inativo de uma entidade
+ * @brief Estado ativo (1) ou inativo (0).
  */
 typedef enum {
-    STATUS_INACTIVE = 0,
-    STATUS_ACTIVE = 1
-} EntityStatus;
+    INACTIVE = 0,
+    ACTIVE = 1
+} Status;
 
 /**
  * @brief Estado de uma atribuicao de plano de treino
@@ -95,7 +97,7 @@ typedef struct {
     char name[MAX_PT_NAME];
     char specialties[MAX_SPECIALTIES_LEN];
     Date admissionDate;
-    EntityStatus status;
+    Status status;
 } PersonalTrainer;
 
 /**
@@ -115,7 +117,7 @@ typedef struct {
     Date birthDate;
     Contact contact;
     Date registrationDate;
-    EntityStatus status;
+    Status status;
     int ptId;
 } Client;
 
@@ -143,7 +145,7 @@ typedef struct {
     char name[MAX_EXERCISE_NAME];
     MuscleGroup muscleGroup;
     char equipment[MAX_EQUIPMENT_NAME];
-    EntityStatus status;
+    Status status;
 } Exercise;
 
 /**
@@ -165,7 +167,7 @@ typedef struct {
     WorkoutFocus focus;
     int ptId;
     Date creationDate;
-    EntityStatus status;
+    Status status;
     PlanItem *items;
     int itemCount;
 } WorkoutPlan;
