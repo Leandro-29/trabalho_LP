@@ -4,4 +4,8 @@ project(trabalho_grupo C)
 set(CMAKE_C_STANDARD 99)
 
 add_executable(trabalho_grupo main.c
-        types.h)
+        types.c
+        types.h
+        utils.c
+        utils.h
+)

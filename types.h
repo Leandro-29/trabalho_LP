@@ -8,7 +8,7 @@
 
 /**
  * @file types.h
- * @brief Definicao de constantes, enumeracoes e estruturas do sistema de gestao de ginasio.
+ * @brief Definicao de constantes, enumeracoes e estruturas do sistema de gestao de ginasio
  */
 
 #define MAX_PT_NAME 50
@@ -24,196 +24,231 @@
 #define MAX_LOG_MSG_LEN 256
 
 /**
- * @brief Representa uma data de calendario.
+ * @brief Representa uma data de calendario
  */
 typedef struct {
-    int day;   /**< Dia do mes */
-    int month; /**< Mes do ano */
-    int year;  /**< Ano */
+    int day;
+    int month;
+    int year;
 } Date;
 
 /**
- * @brief Estado ativo ou inativo de uma entidade.
+ * @brief Estado ativo ou inativo de uma entidade
  */
 typedef enum {
-    STATUS_INACTIVE = 0, /**< Entidade inativa */
-    STATUS_ACTIVE = 1    /**< Entidade ativa */
+    STATUS_INACTIVE = 0,
+    STATUS_ACTIVE = 1
 } EntityStatus;
 
 /**
- * @brief Estado de uma atribuicao de plano de treino.
+ * @brief Estado de uma atribuicao de plano de treino
  */
 typedef enum {
-    ASSIGN_ACTIVE = 1,    /**< Atribuicao ativa */
-    ASSIGN_COMPLETED = 2, /**< Atribuicao concluida */
-    ASSIGN_CANCELED = 3   /**< Atribuicao cancelada */
+    ASSIGN_ACTIVE = 1,
+    ASSIGN_COMPLETED = 2,
+    ASSIGN_CANCELED = 3
 } AssignmentStatus;
 
 /**
- * @brief Estado de pagamento de uma mensalidade.
+ * @brief Estado de pagamento de uma mensalidade
  */
 typedef enum {
-    PAY_PAID = 1,    /**< Mensalidade paga */
-    PAY_PENDING = 2, /**< Mensalidade pendente */
-    PAY_OVERDUE = 3  /**< Mensalidade em atraso */
+    PAY_PAID = 1,
+    PAY_PENDING = 2,
+    PAY_OVERDUE = 3
 } PaymentStatus;
 
 /**
- * @brief Grupos musculares do catalogo de exercicios.
+ * @brief Grupos musculares do catalogo de exercicios
  */
 typedef enum {
-    MG_PEITO = 1, /**< Grupo muscular Peito */
-    MG_COSTAS,    /**< Grupo muscular Costas */
-    MG_PERNAS,    /**< Grupo muscular Pernas */
-    MG_OMBROS,    /**< Grupo muscular Ombros */
-    MG_BRACOS,    /**< Grupo muscular Bracos */
-    MG_CORE,      /**< Grupo muscular Core */
-    MG_CARDIO     /**< Grupo muscular Cardio */
+    MG_PEITO = 1,
+    MG_COSTAS,
+    MG_PERNAS,
+    MG_OMBROS,
+    MG_BRACOS,
+    MG_CORE,
+    MG_CARDIO
 } MuscleGroup;
 
 /**
- * @brief Focos de treino de um plano.
+ * @brief Focos de treino de um plano
  */
 typedef enum {
-    FOCUS_PEITO = 1, /**< Foco Peito */
-    FOCUS_COSTAS,    /**< Foco Costas */
-    FOCUS_PERNAS,    /**< Foco Pernas */
-    FOCUS_OMBROS,    /**< Foco Ombros */
-    FOCUS_BRACOS,    /**< Foco Bracos */
-    FOCUS_FULL_BODY, /**< Foco Full Body */
-    FOCUS_PUSH,      /**< Foco Push */
-    FOCUS_PULL,      /**< Foco Pull */
-    FOCUS_CARDIO,    /**< Foco Cardio */
-    FOCUS_CORE       /**< Foco Core */
+    FOCUS_PEITO = 1,
+    FOCUS_COSTAS,
+    FOCUS_PERNAS,
+    FOCUS_OMBROS,
+    FOCUS_BRACOS,
+    FOCUS_FULL_BODY,
+    FOCUS_PUSH,
+    FOCUS_PULL,
+    FOCUS_CARDIO,
+    FOCUS_CORE
 } WorkoutFocus;
 
 /**
- * @brief Dados de um Personal Trainer.
+ * @brief Dados de um Personal Trainer
  */
 typedef struct {
-    int id;                                /**< Identificador unico sequencial */
-    char name[MAX_PT_NAME];                /**< Nome do PT */
-    char specialties[MAX_SPECIALTIES_LEN]; /**< Especialidades */
-    Date admissionDate;                    /**< Data de admissao */
-    EntityStatus status;                   /**< Estado do PT */
+    int id;
+    char name[MAX_PT_NAME];
+    char specialties[MAX_SPECIALTIES_LEN];
+    Date admissionDate;
+    EntityStatus status;
 } PersonalTrainer;
 
 /**
- * @brief Dados de contacto de um cliente.
+ * @brief Dados de contacto de um cliente
  */
 typedef struct {
-    char email[MAX_EMAIL_LEN]; /**< E-mail do cliente */
-    char phone[MAX_PHONE_LEN]; /**< Telefone do cliente */
+    char email[MAX_EMAIL_LEN];
+    char phone[MAX_PHONE_LEN];
 } Contact;
 
 /**
- * @brief Dados de um Cliente.
+ * @brief Dados de um Cliente
  */
 typedef struct {
-    int id;                        /**< Identificador unico sequencial */
-    char name[MAX_CLIENT_NAME];    /**< Nome do cliente */
-    Date birthDate;                /**< Data de nascimento */
-    Contact contact;               /**< Contacto do cliente */
-    Date registrationDate;         /**< Data de inscricao */
-    EntityStatus status;           /**< Estado do cliente */
-    int ptId;                      /**< ID do PT atribuido */
+    int id;
+    char name[MAX_CLIENT_NAME];
+    Date birthDate;
+    Contact contact;
+    Date registrationDate;
+    EntityStatus status;
+    int ptId;
 } Client;
 
 /**
- * @brief Dados de uma Avaliacao Fisica.
+ * @brief Dados de uma Avaliacao Fisica
  */
 typedef struct {
-    int id;                    /**< Identificador unico sequencial */
-    int clientId;              /**< ID do cliente */
-    Date assessmentDate;       /**< Data da avaliacao */
-    double weight;             /**< Peso em kg */
-    double height;             /**< Altura em metros */
-    double waterPct;           /**< Percentagem de agua */
-    double bodyFatPct;         /**< Percentagem de massa gorda */
-    double leanMassPct;        /**< Percentagem de massa magra */
-    double bmi;                /**< Indice de massa corporal */
-    char notes[MAX_NOTES_LEN]; /**< Observacoes */
+    int id;
+    int clientId;
+    Date assessmentDate;
+    double weight;
+    double height;
+    double waterPct;
+    double bodyFatPct;
+    double leanMassPct;
+    double bmi;
+    char notes[MAX_NOTES_LEN];
 } PhysicalAssessment;
 
 /**
- * @brief Dados de um Exercicio do catalogo.
+ * @brief Dados de um Exercicio do catalogo
  */
 typedef struct {
-    int id;                             /**< Identificador unico sequencial */
-    char name[MAX_EXERCISE_NAME];       /**< Nome do exercicio */
-    MuscleGroup muscleGroup;            /**< Grupo muscular */
-    char equipment[MAX_EQUIPMENT_NAME]; /**< Equipamento necessario */
-    EntityStatus status;                /**< Estado do exercicio */
+    int id;
+    char name[MAX_EXERCISE_NAME];
+    MuscleGroup muscleGroup;
+    char equipment[MAX_EQUIPMENT_NAME];
+    EntityStatus status;
 } Exercise;
 
 /**
- * @brief Item de um Plano de Treino.
+ * @brief Item de um Plano de Treino
  */
 typedef struct {
-    int exerciseId;  /**< ID do exercicio */
-    int series;      /**< Numero de series */
-    int repetitions; /**< Numero de repeticoes */
-    double weight;   /**< Carga em kg */
+    int exerciseId;
+    int series;
+    int repetitions;
+    double weight;
 } PlanItem;
 
 /**
- * @brief Dados de um Plano de Treino reutilizavel.
+ * @brief Dados de um Plano de Treino reutilizavel
  */
 typedef struct {
-    int id;                   /**< Identificador unico sequencial */
-    char name[MAX_PLAN_NAME]; /**< Nome do plano */
-    WorkoutFocus focus;       /**< Foco do plano */
-    int ptId;                 /**< ID do PT criador */
-    Date creationDate;        /**< Data de criacao */
-    EntityStatus status;      /**< Estado do plano */
-    PlanItem *items;          /**< Itens do plano */
-    int itemCount;            /**< Quantidade de itens */
+    int id;
+    char name[MAX_PLAN_NAME];
+    WorkoutFocus focus;
+    int ptId;
+    Date creationDate;
+    EntityStatus status;
+    PlanItem *items;
+    int itemCount;
 } WorkoutPlan;
 
 /**
- * @brief Comentario associado a um item de plano atribuido.
+ * @brief Comentario associado a um item de plano atribuido
  */
 typedef struct {
-    char text[MAX_COMMENT_LEN]; /**< Texto do comentario */
-    Date date;                  /**< Data do comentario */
+    char text[MAX_COMMENT_LEN];
+    Date date;
 } ItemComment;
 
 /**
- * @brief Comentarios de um item especifico numa atribuicao.
+ * @brief Comentarios de um item especifico numa atribuicao
  */
 typedef struct {
-    int itemIndex;         /**< Indice do item no plano */
-    ItemComment *comments; /**< Lista dinamica de comentarios */
-    int commentCount;      /**< Numero de comentarios */
+    int itemIndex;
+    ItemComment *comments;
+    int commentCount;
 } AssignedItemFeedback;
 
 /**
- * @brief Dados de uma Atribuicao de Plano a Cliente.
+ * @brief Dados de uma Atribuicao de Plano a Cliente
  */
 typedef struct {
-    int id;                            /**< Identificador unico sequencial */
-    int clientId;                      /**< ID do cliente */
-    int planId;                        /**< ID do plano de treino */
-    Date assignmentDate;               /**< Data de atribuicao */
-    Date startDate;                    /**< Data de inicio */
-    AssignmentStatus status;           /**< Estado da atribuicao */
-    AssignedItemFeedback *feedbacks; /**< Feedbacks por item */
-    int feedbackCount;                 /**< Numero de itens com feedback */
+    int id;
+    int clientId;
+    int planId;
+    Date assignmentDate;
+    Date startDate;
+    AssignmentStatus status;
+    AssignedItemFeedback *feedbacks;
+    int feedbackCount;
 } PlanAssignment;
 
 /**
- * @brief Dados de uma Mensalidade / Pagamento.
+ * @brief Dados de uma Mensalidade e pagamento
  */
 typedef struct {
-    int id;              /**< Identificador unico sequencial */
-    int clientId;        /**< ID do cliente */
-    int refMonth;        /**< Mes de referencia */
-    int refYear;         /**< Ano de referencia */
-    double amount;       /**< Valor em EUR */
-    Date paymentDate;    /**< Data de pagamento */
-    int hasPaymentDate;  /**< Flag de data de pagamento existente */
-    PaymentStatus status; /**< Estado do pagamento */
+    int id;
+    int clientId;
+    int refMonth;
+    int refYear;
+    double amount;
+    Date paymentDate;
+    int hasPaymentDate;
+    PaymentStatus status;
 } Payment;
+
+/**
+ * @brief Estrutura principal de gestao de ginásio
+ */
+typedef struct {
+    PersonalTrainer *pts;
+    int ptCount;
+    int nextPtId;
+
+    Client *clients;
+    int clientCount;
+    int nextClientId;
+
+    PhysicalAssessment *assessments;
+    int assessmentCount;
+    int nextAssessmentId;
+
+    Exercise *exercises;
+    int exerciseCount;
+    int nextExerciseId;
+
+    WorkoutPlan *plans;
+    int planCount;
+    int nextPlanId;
+
+    PlanAssignment *assignments;
+    int assignmentCount;
+    int nextAssignmentId;
+
+    Payment *payments;
+    int paymentCount;
+    int nextPaymentId;
+} GymSystem;
+
+
 
 
 
