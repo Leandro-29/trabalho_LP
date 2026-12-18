@@ -21,11 +21,11 @@ int main(void) {
         char ts[32];
         getTimestamp(ts, 32);
         printf("\n=== GINASIO (%s) ===\n", ts);
-        printf("1. Inserir PT       2. Listar PTs       3. Editar/Estado PT\n");
-        printf("4. Inserir Cliente  5. Listar Clientes  6. Editar/Estado Cliente\n");
-        printf("7. Avaliacao Fisica 8. Exercicios       9. Planos de Treino\n");
-        printf("10. Atribuir Plano  11. Comentar Item   12. Mensalidades\n");
-        printf("13. Relatorios      14. Extra & Estrategicos  0. Guardar e Sair\n");
+        printf("1. Inserir PT\n2. Listar PTs\n3. Editar/Estado PT\n");
+        printf("4. Inserir Cliente\n5. Listar Clientes\n6. Editar/Estado Cliente\n");
+        printf("7. Avaliacao Fisica\n8. Exercicios\n9. Planos de Treino\n");
+        printf("10. Atribuir Plano\n11. Comentar Item\n12. Mensalidades\n");
+        printf("13. Relatorios\n14. Extra & Estrategicos\n0. Guardar e Sair\n");
         op = readInt("Opcao: ", 0, 14);
 
         switch (op) {
