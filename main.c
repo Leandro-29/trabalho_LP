@@ -25,7 +25,7 @@ int main(void) {
         printf("4. Inserir Cliente\n5. Listar Clientes\n6. Editar/Estado Cliente\n");
         printf("7. Avaliacao Fisica\n8. Exercicios\n9. Planos de Treino\n");
         printf("10. Atribuir Plano\n11. Comentar Item\n12. Mensalidades\n");
-        printf("13. Relatorios\n14. Extra & Estrategicos\n0. Guardar e Sair\n");
+        printf("13. Relatorios\n14. Extra e Estrategicos\n0. Guardar e Sair\n");
         op = readInt("Opcao: ", 0, 14);
 
         switch (op) {
